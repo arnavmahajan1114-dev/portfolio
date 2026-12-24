@@ -90,4 +90,58 @@ document.querySelectorAll('.rv').forEach(s=>io.observe(s));
 const ls=[...document.querySelectorAll('.links a')],so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ls.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section').forEach(s=>so.observe(s));
 document.getElementById('vw').onclick=async e=>{e.preventDefault();try{const b=await(await fetch(e.currentTarget.href)).blob();window.open(URL.createObjectURL(b),'_blank')}catch(x){}};
-</script></body></html>
+</script><script>
+(function () {
+  var section = document.getElementById('certs');
+  if (!section) return;
+  var cred = 'https://www.credly.com/';
+  // [existing card title or null, title, issuer and date, file, badge link]
+  var list = [
+    ['AIML', 'Introduction to Artificial Intelligence', 'Simplilearn SkillUp, July 2025', 'simplilearn-intro-ai.pdf'],
+    ['AWS Academy Cloud Operations', null, null, 'aws-cloud-operations.pdf', cred + 'go/gZjWPcT9'],
+    ['Internet of Things (Expert Level)', null, 'NASSCOM FutureSkills Prime, Gold, 80%, July 2026', 'nasscom-iot-expert.pdf'],
+    ['TalentNext', 'Data Science with Python', 'Wipro TalentNext, July to October 2026', 'wipro-data-science-python.pdf'],
+    [null, 'Generative AI Foundations', 'AWS Academy, October 2025', 'aws-generative-ai.pdf', cred + 'badges/3949016e-836a-436c-8de4-ec45acf61e9b'],
+    [null, 'Yuva AI for All', 'IndiaAI and NASSCOM, participation, March 2026', 'yuva-ai-for-all.jpeg'],
+    [null, 'AI Tools and ChatGPT Workshop', 'be10X, April 2025', 'be10x-ai-tools.pdf']
+  ];
+  var heads = Array.from(section.querySelectorAll('h3'));
+  function find(t) { return heads.find(function (h) { return h.textContent.trim() === t; }); }
+  var model = find('AWS Academy Cloud Operations');
+  if (!model) return;
+  var template = model.parentElement.cloneNode(true);
+  var last = model.parentElement;
+
+  list.forEach(function (c) {
+    var h = c[0] && find(c[0]), card;
+    if (h) {
+      card = h.parentElement;
+    } else {
+      card = template.cloneNode(true);
+      card.removeAttribute('id');
+      card.style.opacity = '1';
+      card.style.transform = 'none';
+      h = card.querySelector('h3');
+      last.after(card);
+      last = card;
+    }
+    if (c[1]) h.textContent = c[1];
+    var p = card.querySelector('p');
+    if (p && c[2]) p.textContent = c[2];
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;flex-wrap:wrap;gap:1rem;margin-top:.75rem';
+    [['View certificate', c[3] && 'certificates/' + c[3]], ['Verify badge', c[4]]].forEach(function (l) {
+      if (!l[1]) return;
+      var a = document.createElement('a');
+      a.textContent = l[0];
+      a.href = l[1];
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.style.cssText = 'color:inherit;text-decoration:underline';
+      row.appendChild(a);
+    });
+    card.appendChild(row);
+  });
+})();
+</script>
+</body></html>
